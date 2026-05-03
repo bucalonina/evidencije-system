@@ -1,0 +1,14 @@
+# Backend
+backend/target/
+*.jar
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+
+# IDE
+.idea/
+
+# OS
+.DS_Store
+Thumbs.db
