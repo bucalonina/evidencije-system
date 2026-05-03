@@ -1,0 +1,387 @@
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  background: url("public/img_1.png") no-repeat center center fixed;
+  background-size: cover;
+  color: #26301f;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font-family: Arial, sans-serif;
+}
+
+.page {
+  position: relative;
+  height: 100vh;
+  width: 100%;
+  margin: 0;
+  padding: 24px 60px;
+}
+
+.ornament {
+  color: #52633d;
+  font-size: 18px;
+  margin-bottom: 2px;
+}
+
+.hero {
+  text-align: center;
+  padding: 0 0 12px;
+}
+
+.hero h1 {
+  margin: 0;
+  font-size: 30px;
+  line-height: 1;
+  letter-spacing: 0.2px;
+  color: #2f3b25;
+  font-weight: 700;
+}
+
+.hero p {
+  margin: 3px 0 0;
+  font-family: Arial, sans-serif;
+  color: #4d593e;
+  font-size: 14px;
+}
+
+/* MAIN */
+
+.main-card {
+  width: 100%;
+  height: calc(100vh - 78px);
+  overflow: visible;
+  display: flex;
+  flex-direction: column;
+}
+
+/* TOP PANELS */
+
+.top-panels {
+  display: grid;
+  grid-template-columns: 1fr 1.15fr;
+  gap: 18px;
+  margin-bottom: 18px;
+  position: relative;
+  z-index: 50;
+}
+
+/* SECTIONS */
+
+.section {
+  padding: 2px 40px;
+  margin-bottom: 22px;
+  position: relative;
+  z-index: 50;
+}
+
+.section:last-child {
+  margin-bottom: 0;
+}
+
+.section:not(.notifications-section) {
+  background: rgba(243, 238, 228, 0.25);
+  backdrop-filter: blur(10px);
+  border-radius: 14px;
+  padding: 10px 20px;
+}
+
+.section-heading {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 10px;
+}
+
+.section-heading h2 {
+  margin: 0;
+  font-size: 21px;
+  font-weight: 700;
+  color: white;
+  text-shadow:
+          -1px -1px 0 #5d472a,
+          1px -1px 0 #5d472a,
+          -1px  1px 0 #5d472a,
+          1px  1px 0 #5d472a;
+}
+
+.section-icon {
+  font-size: 24px;
+  color: #314025;
+  line-height: 1;
+}
+
+/* INPUT ROWS */
+
+.upload-row,
+.button-row,
+.form-row,
+.filters-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 18px;
+}
+
+input,
+select {
+  border: 1px solid rgba(92, 101, 68, 0.22);
+  background: rgba(255, 255, 250, 0.78);
+  border-radius: 7px;
+  padding: 9px 12px;
+  font-size: 13px;
+}
+
+.btn {
+  border: none;
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-weight: 700;
+  padding: 10px 16px;
+}
+
+.green {
+  background: linear-gradient(135deg, #71885a, #4f653b);
+}
+
+.brown {
+  background: linear-gradient(135deg, #7a6643, #5d472a);
+}
+
+.muted-red {
+  background: linear-gradient(135deg, #b24c45, #8d3633);
+}
+
+/* DROPDOWN */
+
+.multi-dropdown {
+  position: relative;
+  flex: 1;
+  z-index: 9999;
+}
+
+.multi-dropdown-button {
+  width: 100%;
+  height: 38px;
+  border: 1px solid rgba(92, 101, 68, 0.22);
+  background: rgba(255, 255, 250, 0.78);
+  border-radius: 7px;
+  padding: 0 12px;
+  cursor: pointer;
+}
+
+.multi-dropdown-menu {
+  position: absolute;
+  top: 44px;
+  left: 0;
+  right: 0;
+  z-index: 10000;
+
+  background: #fffdf4;
+  border: 1px solid rgba(92, 101, 68, 0.28);
+  border-radius: 9px;
+  box-shadow: 0 14px 30px rgba(54, 60, 37, 0.18);
+
+  max-height: 160px;
+  overflow-y: auto;
+}
+
+.multi-option {
+  padding: 8px 10px;
+  cursor: pointer;
+}
+
+.multi-option:hover {
+  background: rgba(111, 133, 79, 0.12);
+}
+
+/* NOTIFICATIONS */
+
+.notifications-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  position: relative;
+  z-index: 1;
+}
+
+.notifications-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.count-pill {
+  background: #cac1a8;
+  border-radius: 999px;
+  padding: 6px 12px;
+  font-size: 12px;
+}
+
+.notifications-list {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.notifications-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 16px;
+}
+
+.notification-card {
+  position: relative;
+  min-height: 210px;
+  background: linear-gradient(
+          180deg,
+          rgba(250, 247, 241, 0.95),
+          rgba(250, 247, 241, 0.85)
+  );
+  border: 1px solid rgba(69, 61, 32, 0.28);
+  border-left: 6px solid #7a6643; /* default */
+  border-radius: 12px;
+  padding: 18px 20px 16px;
+  font-size: 13px;
+  box-shadow: 0 12px 28px rgba(45, 51, 32, 0.14);
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  transition: 0.2s ease;
+}
+
+
+.notification-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 18px 40px rgba(45, 51, 32, 0.18);
+}
+
+.notification-card.red {
+  border-left-color: #a52a2a;
+}
+
+.notification-card.orange {
+  border-left-color: #c26517;
+}
+
+.notification-card.yellow {
+  border-left-color: #e0b92f;
+}
+
+.card-menu {
+  position: absolute;
+  top: 14px;
+  right: 18px;
+  font-family: Arial, sans-serif;
+  color: #453d20;
+  letter-spacing: 2px;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.date {
+  margin: 0 0 18px;
+  padding-right: 42px;
+  font-family: Arial, sans-serif;
+  color: #5f684f;
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.notification-card h3 {
+  margin: 0 0 16px;
+  width: 100%;
+  font-size: 20px;
+  line-height: 1.12;
+  color: #26301f;
+}
+
+.details {
+  display: grid;
+  gap: 10px;
+  width: 100%;
+}
+
+.details p {
+  margin: 0;
+  font-family: Arial, sans-serif;
+  color: #453d20;
+  font-size: 13px;
+  line-height: 1.35;
+}
+
+.details span {
+  font-weight: 700;
+  margin-right: 5px;
+}
+
+.details strong {
+  color: rgb(189 0 0 / 0.77);
+  font-weight: 800;
+}
+
+.notification-card.orange .details strong {
+  color: #b87914;
+}
+
+.notification-card.yellow .details strong {
+  color: #d5c61a;
+}
+
+/* RESPONSIVE */
+
+@media (max-width: 1100px) {
+  .top-panels {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 680px) {
+  .page {
+    padding: 20px;
+  }
+
+  /* Dropdown preko obaveštenja */
+  .top-panels {
+    position: relative;
+    z-index: 100;
+  }
+
+  .top-panels .section {
+    position: relative;
+    z-index: 100;
+  }
+
+  .filters-row {
+    position: relative;
+    z-index: 200;
+  }
+
+  .multi-dropdown {
+    position: relative;
+    z-index: 1000;
+  }
+
+  .multi-dropdown-menu {
+    position: absolute;
+    z-index: 99999;
+  }
+
+  .notifications-section,
+  .notifications-list,
+  .notifications-grid,
+  .notification-card {
+    position: relative;
+    z-index: 1;
+  }
+}
