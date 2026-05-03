@@ -1,13 +1,13 @@
-package com.evidencijaklijenta;
+package com.example.Evidencije;
 
 import org.junit.jupiter.api.Test;
 import org.springframework.boot.test.context.SpringBootTest;
 
 @SpringBootTest
-class EvidencijaKlijentaApplicationTests {
+class EvidencijeApplicationTests {
 
-    @Test
-    void contextLoads() {
-    }
+	@Test
+	void contextLoads() {
+	}
 
 }
